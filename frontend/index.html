@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPIS | Life Pattern Intelligence System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <h2>LPIS</h2>
+                <p>Intelligence Engine</p>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="active"><i class="icon">📊</i> Dashboard</a>
+                <a href="#predictor-section"><i class="icon">✨</i> Predictor</a>
+                <a href="profile.html"><i class="icon">💼</i> Profile</a>
+                <button id="generatePdfBtn" class="btn-primary" style="margin-top:auto; margin-bottom: 10px;"><i class="icon">📄</i> Export PDF Report</button>
+                <button id="logoutBtn" class="btn-primary" style="background: var(--danger);"><i class="icon">🚪</i> Logout</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div>
+                    <h1>Welcome back, <span class="highlight">Analyst</span></h1>
+                    <p>Your Life Pattern Intelligence overview for today</p>
+                </div>
+                <div class="life-score-badge">
+                    <span class="score-label">Life Score</span>
+                    <span class="score-value" id="currentLifeScore">--</span>
+                </div>
+            </header>
+
+            <div class="grid-layout">
+                <!-- Predictive Input Form -->
+                <section id="predictor-section" class="card glass-panel form-section">
+                    <h3>🔮 Live Predictor</h3>
+                    <p class="subtitle">Input your daily metrics to predict tomorrow's Life Score & Productivity.</p>
+                    
+                    <form id="predictForm" class="input-grid">
+                        <div class="input-group">
+                            <label>Sleep Hours</label>
+                            <input type="number" step="0.5" id="sleep_hours" value="7.5" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Work Hours</label>
+                            <input type="number" step="0.5" id="work_hours" value="8" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Screen Time (hrs)</label>
+                            <input type="number" step="0.5" id="screen_time" value="6" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Exercise (mins)</label>
+                            <input type="number" id="exercise_minutes" value="30" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Social (1-10)</label>
+                            <input type="number" min="1" max="10" id="social_interaction" value="7" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Run ML Prediction</button>
+                    </form>
+                </section>
+
+                <!-- Prediction Results -->
+                <section class="card glass-panel results-section">
+                    <h3>⚡ AI Insights</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-title">Predicted Prod.</span>
+                            <span class="metric-val" id="resProd">--%</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-title">Burnout Risk</span>
+                            <span class="metric-val" id="resBurnout">--</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-title">Expected Expense</span>
+                            <span class="metric-val" id="resExpense">₹--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations-box">
+                        <h4>📋 Smart Recommendations</h4>
+                        <ul id="recommendationList">
+                            <li>Run the predictor to fetch personalized insights.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Charts -->
+                <section class="card glass-panel chart-section">
+                    <h3>📈 30-Day Productivity Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="productivityChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

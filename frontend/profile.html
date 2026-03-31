@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPIS | Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <h2>LPIS</h2>
+                <p>Intelligence Engine</p>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html"><i class="icon">📊</i> Dashboard</a>
+                <a href="index.html#predictor-section"><i class="icon">✨</i> Predictor</a>
+                <a href="profile.html" class="active"><i class="icon">💼</i> Profile</a>
+                <button id="logoutBtn" class="btn-primary" style="margin-top:auto; margin-bottom: 10px; background: var(--danger);"><i class="icon">🚪</i> Logout</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div>
+                    <h1>Your <span class="highlight">Intelligence Profile</span></h1>
+                    <p>Manage your account and view historical records.</p>
+                </div>
+            </header>
+
+            <div class="profile-grid">
+                <section class="card glass-panel form-section" style="max-width: 600px; margin: 0 auto; width: 100%;">
+                    <div class="profile-header">
+                        <div class="avatar" id="profileAvatar">U</div>
+                        <div>
+                            <h3 id="profileUsername">--</h3>
+                            <p class="subtitle" id="profileEmail" style="margin-bottom: 0;">--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="metrics-grid" style="grid-template-columns: 1fr;">
+                        <div class="metric-box">
+                            <span class="metric-title">Total Logs Analyzed</span>
+                            <span class="metric-val" id="profileLogs">--</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Currently, your Machine Learning models are tailored to your dataset. Make sure to keep updating your Daily Logs via the Predictor to maintain tracking accuracy.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                window.location.href = "auth.html";
+                return;
+            }
+
+            document.getElementById("logoutBtn").addEventListener("click", () => {
+                localStorage.removeItem("token");
+                localStorage.removeItem("username");
+                window.location.href = "auth.html";
+            });
+
+            try {
+                const res = await fetch("http://127.0.0.1:5000/api/profile", {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (res.status === 401) {
+                    localStorage.clear();
+                    window.location.href = "auth.html";
+                    return;
+                }
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById("profileUsername").innerText = data.username;
+                    document.getElementById("profileEmail").innerText = data.email;
+                    document.getElementById("profileLogs").innerText = data.total_days_logged;
+                    document.getElementById("profileAvatar").innerText = data.username.charAt(0).toUpperCase();
+                } else {
+                    alert("Failed to load profile");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Network required for profile.");
+            }
+        });
+    </script>
+</body>
+</html>

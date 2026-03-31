@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+
+# Keep ML Models
+# !*.joblib
+
+# Ignore local database if we were using sqlite
+*.sqlite3
+*.db
+
+# Ignore generated PDFs
+reports/*.pdf
